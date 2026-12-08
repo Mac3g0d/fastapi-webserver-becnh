@@ -37,7 +37,7 @@ async def _one(path: str):
     data = await r.read()
     w.close()
     head, _, body = data.partition(b"\r\n\r\n")
-    if b"transfer-encoding: chunked" in head.lower():  # granian wsgi streams chunked
+    if b"transfer-encoding: chunked" in head.lower():  # chunked responses
         body = body.split(b"\r\n")[1] if b"\r\n" in body else body
     return head.startswith(b"HTTP/1.1 200") and body == b"ok"
 
