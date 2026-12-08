@@ -1,0 +1,22 @@
+[project]
+name = "fastapi-webserver-bench"
+version = "0.1.0"
+description = "Benchmark of Python web servers running a minimal FastAPI app"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.165.2",
+    "granian[uvloop]>=2.8.10",
+    "gunicorn[fast]>=27.0.1",
+    "httptools>=0.9.0",
+    "matplotlib>=3.11.2",
+    "psutil>=7.2.2",
+    "rloop>=0.5.0",
+    "uvicorn>=0.56.0",
+    "uvicorn-worker>=0.4.0",
+    "uvloop>=0.23.0",
+    "zttp>=0.0.36",
+    "zuvloop>=0.0.22",
+]
+
+[tool.uv]
+package = false

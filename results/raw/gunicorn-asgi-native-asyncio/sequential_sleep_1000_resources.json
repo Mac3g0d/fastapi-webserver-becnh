@@ -1,0 +1,11 @@
+{
+  "samples": 71,
+  "avg_cpu_percent": 157.41408450704225,
+  "max_cpu_percent": 203.4,
+  "avg_rss_mb": 499.80105633802816,
+  "max_rss_mb": 580.49609375,
+  "max_procs": 3,
+  "note": "cpu% summed over server process tree; 100% == one core (server pinned to 2 cores)",
+  "k6_avg_cpu_percent": 111.95211267605634,
+  "k6_max_cpu_percent": 201.4
+}
