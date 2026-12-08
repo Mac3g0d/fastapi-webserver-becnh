@@ -54,7 +54,7 @@
     "ip_local_port_range": "32768\t60999"
   },
   "started": "2026-12-08T20:16:11+00:00",
-  "status": "running",
+  "status": "ok",
   "params": {
     "duration": "30s",
     "rate": 10000,
@@ -65,5 +65,31 @@
     ],
     "cooldown": 10
   },
-  "runs": {}
+  "runs": {
+    "sequential_ok": {
+      "k6_exit": 0,
+      "summary_exists": true,
+      "target_rps": 10000,
+      "duration": "30s"
+    },
+    "sequential_sleep_250": {
+      "k6_exit": 0,
+      "summary_exists": true,
+      "target_rps": 10000,
+      "duration": "30s"
+    },
+    "sequential_sleep_1000": {
+      "k6_exit": 0,
+      "summary_exists": true,
+      "target_rps": 10000,
+      "duration": "30s"
+    },
+    "mixed": {
+      "k6_exit": 0,
+      "summary_exists": true,
+      "target_rps": 3000,
+      "duration": "30s"
+    }
+  },
+  "finished": "2026-12-08T20:19:23+00:00"
 }
