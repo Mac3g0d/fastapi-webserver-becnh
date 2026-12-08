@@ -43,7 +43,9 @@ def _uvicorn(extra, target="app.main:app"):
 
 
 for _loop, _http in (("asyncio", "h11"), ("uvloop", "httptools"),
-                     ("asyncio", "httptools"), ("uvloop", "h11")):
+                     ("asyncio", "httptools"), ("uvloop", "h11"),
+                     # uvicorn 0.56 optional backends (pip install zuvloop zttp)
+                     ("zuvloop", "httptools"), ("uvloop", "zttp"), ("zuvloop", "zttp")):
     _add(f"uvicorn-asgi-{_loop}-{_http}", "uvicorn", "asgi", _loop,
          f"http={_http}; server/date headers disabled; default keep-alive 5s",
          _uvicorn(["--loop", _loop, "--http", _http]))

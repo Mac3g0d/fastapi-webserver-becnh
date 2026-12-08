@@ -107,6 +107,8 @@ dependencies = [
     { name = "uvicorn" },
     { name = "uvicorn-worker" },
     { name = "uvloop" },
+    { name = "zttp" },
+    { name = "zuvloop" },
 ]
 
 [package.metadata]
@@ -121,6 +123,8 @@ requires-dist = [
     { name = "uvicorn", specifier = ">=0.56.0" },
     { name = "uvicorn-worker", specifier = ">=0.4.0" },
     { name = "uvloop", specifier = ">=0.23.0" },
+    { name = "zttp", specifier = ">=0.0.36" },
+    { name = "zuvloop", specifier = ">=0.0.22" },
 ]
 
 [[package]]
@@ -522,4 +526,43 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/98/54/b12915bebbf99d7ae0796211e7f5977b95f069830dca45dc1a346d84125d/uvloop-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e2cba180d6451822763eda8364f342435a873bcfb3849cbd82fdeca248ca65eb", size = 4480449, upload-time = "2026-10-01T03:15:57.362Z" },
     { url = "https://files.pythonhosted.org/packages/f7/8e/da6de68c31549a052a105fc76f5a9a204f6df22cb0909440aa4dbb06f9a2/uvloop-0.23.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:dc61e4f9e37b507069dc7e659ae28bca7adcb04c993c3508214315d12c63f848", size = 4219177, upload-time = "2026-10-01T03:15:59.351Z" },
     { url = "https://files.pythonhosted.org/packages/a1/c3/1b53c6a89dc9c9d5cb75eb9a0b891ad69b32e1421ad3aa01617a9cbdcc78/uvloop-0.23.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:7337b06a9f9ed9ea3049f04b76f65819db9b19bb832ee598e97b388eadf25e5f", size = 4346132, upload-time = "2026-10-01T03:16:01.064Z" },
+]
+
+[[package]]
+name = "zttp"
+version = "0.0.36"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/28/ff/a5a3f73e1dc29f7daab0de0b48e72c7fe9f61dddf2fa737f961bfdf7e273/zttp-0.0.36.tar.gz", hash = "sha256:a86ee6bebf8c607d9a50b5fd40910085c7ee2209a2c6f37c57777fb9707c6e43", size = 363952, upload-time = "2026-12-01T11:05:25.142Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2c/26/ca0e0a82592330caa4f90508dafa3b7769649607488dfcab5ca36d9238b8/zttp-0.0.36-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:6bdc6100faf2a5185dd2649c7d9c0f301d341bc47d3acc58de0535e454eb3cbf", size = 390163, upload-time = "2026-12-01T11:04:44.138Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/8e/65519ab6f7355ede5e46562a3519d8d91f132b01d02ba6fdc4f496266688/zttp-0.0.36-cp313-cp313-macosx_11_0_x86_64.whl", hash = "sha256:d92fb22a661ed91920dc994982855143d72a5ff637d6c75ce3a6f0544ff86373", size = 436529, upload-time = "2026-12-01T11:04:45.212Z" },
+    { url = "https://files.pythonhosted.org/packages/96/ab/508f6647a143e23d260b38f77ef8495777fe3dad30d918972309cd83d7d6/zttp-0.0.36-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:c36c4b363a2b77b5ef9940b7831565a33a8f158bbf7198d6033abd75d5a2a342", size = 430305, upload-time = "2026-12-01T11:04:46.15Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/da/11e82325570bffe2ce40f8188bb24661b72e7b9dbcb134c4cfbacaa6916b/zttp-0.0.36-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:05b05b34d1b6a07c451e2cff44e89e88c844faf05b2af67d6d4e8b61ee5c6213", size = 461818, upload-time = "2026-12-01T11:04:47.03Z" },
+    { url = "https://files.pythonhosted.org/packages/24/d3/f097fdf6442c16ff21c7095e7f209de89c8631af3ef2d10ebe58513b9eaf/zttp-0.0.36-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:d1a9157b7cde83f6f53d54c895139b96b32d61d962f7d32e07fe00286f7ea7d5", size = 429515, upload-time = "2026-12-01T11:04:47.956Z" },
+    { url = "https://files.pythonhosted.org/packages/72/50/c6fc6918dfc4ab30c83b7f35c3803e135d43767e472678efbe7505c61057/zttp-0.0.36-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:e07bfb31476821f02d4d967b47bbb400d34c4b3b7739d6a412d86833ede61e9e", size = 460199, upload-time = "2026-12-01T11:04:48.928Z" },
+    { url = "https://files.pythonhosted.org/packages/82/33/53144875d736ba547ff2bc63820ce5bed1161e3211ce08deca553f6d189a/zttp-0.0.36-cp313-cp313-win_amd64.whl", hash = "sha256:fd007adc8078e33093d77c7781ea36206a42c7ad873f42def39c30e16ee505db", size = 504216, upload-time = "2026-12-01T11:04:50.363Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/f6/ba1ced2217ae83ecda2cefab69f0c9952542cb35ac1ab6cbba79ee2442fe/zttp-0.0.36-cp313-cp313-win_arm64.whl", hash = "sha256:a7f8969dfe2909e56cd37937fa7cafb9e553f871f7d70ab5b6fbafd3f38b217b", size = 441398, upload-time = "2026-12-01T11:04:51.207Z" },
+]
+
+[[package]]
+name = "zuvloop"
+version = "0.0.22"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a6/a1/131c1f3d24899e19bde71e2833a379a31b47016d0d6bd3c14494022df050/zuvloop-0.0.22.tar.gz", hash = "sha256:ab45f6847720713922b10d02c6645285ed453ad9d8fb768a7487754541f99641", size = 1511673, upload-time = "2026-11-24T16:04:10.562Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/78/a7276469119fbf6da9946ecfae86ea15c61f80f619f790c53f0dc9014448/zuvloop-0.0.22-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:14191ea4119469838fd60884772a70398876e452c642b5d1286eeca20a805ec2", size = 348259, upload-time = "2026-11-24T16:03:15.99Z" },
+    { url = "https://files.pythonhosted.org/packages/76/11/79b09854640fa8d1420c9b2907bbc287dd5664213e1c64e6a76a01e028c3/zuvloop-0.0.22-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:42aec82ed5bf4f3731207483a568506aeacf08372caf06250d9654685ba9dfc4", size = 345516, upload-time = "2026-11-24T16:03:17.244Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/ca/7c28385f7012726f1ee305cf3bb9446c74d5838fbfe7aea8bde095df19b5/zuvloop-0.0.22-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:6cd66c9d538e52b474461b2c1cc0702bc51ca04963e41772a243bb3b24cc0ddf", size = 1574574, upload-time = "2026-11-24T16:03:18.512Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/d9/88c6f7de47d5784c72961c1b3d7dbe12cc3391a1e2a9c94cfa3eb2519191/zuvloop-0.0.22-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:64dc2522cd69ce2ad85772d1e1c08b87595c68fb594256b3547a28680b4bbea3", size = 1608231, upload-time = "2026-11-24T16:03:20.201Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/5e/9be144241bcbc99ae631e8fc02fc88d8ebff4302cfc6b12057b4e86726e8/zuvloop-0.0.22-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:0b27f458346f06bd3af560c33bf0d2e571f5aca2e400966dac16f6f8e3176ca8", size = 1547988, upload-time = "2026-11-24T16:03:21.958Z" },
+    { url = "https://files.pythonhosted.org/packages/19/28/e394fb5d83f23a08963006d23397c42e4d40177580e4d9818eb2a8ea561a/zuvloop-0.0.22-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:aa3d99db25ba85e171dc49b6a567a7c63c27c580c90164453e042ab7c17070cc", size = 1583876, upload-time = "2026-11-24T16:03:23.507Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/98/32255c77defbb352610ddf3f887f8504edefb2609b4795d5a8dd97b868d3/zuvloop-0.0.22-cp313-cp313-win_amd64.whl", hash = "sha256:cec7dab48e19f4e34d3562b26d2d712741fb110c91f8d73a6d0d15b3dc12104b", size = 434779, upload-time = "2026-11-24T16:03:24.842Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/e7/0fbbf37b7f1a10691204ba006606a599f084360009051ac0cdb9641a1094/zuvloop-0.0.22-cp313-cp313-win_arm64.whl", hash = "sha256:f1f901a4da330d3320d0f7e89ebcbbf36a9e909a9c86255eb34bd16c42c53772", size = 415343, upload-time = "2026-11-24T16:03:26.305Z" },
 ]
