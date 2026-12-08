@@ -90,7 +90,7 @@ def versions() -> dict:
 
     v = {"python": platform.python_version(), "platform": platform.platform(), "cpus": os.cpu_count()}
     for pkg in ("fastapi", "starlette", "uvicorn", "granian", "gunicorn", "uvloop", "winloop", "httptools",
-                "h11", "orjson", "psutil"):
+                "h11", "zuvloop", "zttp", "rloop", "uvicorn-worker", "orjson", "psutil"):
         try:
             v[pkg] = metadata.version(pkg)
         except metadata.PackageNotFoundError:
