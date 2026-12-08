@@ -21,7 +21,7 @@ ENDPOINT_PATH = {"ok": "/ok", "sleep_250": "/sleep/250", "sleep_1000": "/sleep/1
 ENDPOINT_ORDER = list(ENDPOINT_PATH)
 SCENARIO_ORDER = ["sequential", "mixed"]
 FIELDS = ["config", "server", "interface", "loop", "scenario", "endpoint", "target_rps", "achieved_rps",
-          "success_rps", "error_rate", "dropped_iterations", "p50", "p90", "p99", "max", "avg_cpu", "max_rss_mb"]
+          "success_rps", "error_rate", "dropped_iterations", "p50", "p90", "p99", "max", "avg_cpu", "k6_avg_cpu", "max_rss_mb"]
 FAMILY_COLOURS = {"granian": "#2a9d8f", "uvicorn": "#e76f51", "gunicorn": "#457b9d", "hypercorn": "#8d6bb5"}
 DEFAULT_COLOUR = "#8a8a8a"
 
@@ -75,6 +75,7 @@ def collect(raw: Path):
                     "p50": rnd(dur.get("med")), "p90": rnd(dur.get("p90")), "p99": rnd(dur.get("p99")),
                     "max": rnd(dur.get("max")), "avg_cpu": rnd(res.get("avg_cpu_percent"), 1),
                     "max_rss_mb": rnd(res.get("max_rss_mb"), 1),
+                    "k6_avg_cpu": rnd(res.get("k6_avg_cpu_percent"), 1),
                 })
     return rows, failures
 
@@ -100,7 +101,7 @@ def write_md(rows, failures, path: Path, raw: Path):
     out = ["# Benchmark results", "",
            "Server pinned to CPUs 0,1; k6 on CPUs 2,3. Sorted by success RPS (descending). "
            "Latencies in ms (k6 `http_req_duration`). CPU% is summed over the server process tree "
-           "(100% = one core, max 200%).", "",
+           "(100% = one core, max 200%); k6 CPU% likewise (k6 pinned to 2 cores, so values near 200% mean the load generator is saturated).", "",
            "- **achieved RPS**: completed requests / offered-load window; **success RPS**: excluding failed "
            "(non-200 / timeout / reset); **dropped**: k6 iterations that could not start (arrival rate not met, "
            "usually server saturation or VU cap).", ""]
@@ -116,13 +117,13 @@ def write_md(rows, failures, path: Path, raw: Path):
     for (scenario, ep), sel in groups(rows):
         out += [f"## {scenario} - {ENDPOINT_PATH[ep]}", "",
                 "| # | config | server | iface | loop | target | achieved | success | err % | dropped | "
-                "p50 | p90 | p99 | max | avg CPU % | max RSS MB |",
-                "|--:|---|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+                "p50 | p90 | p99 | max | avg CPU % | k6 CPU % | max RSS MB |",
+                "|--:|---|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
         for i, r in enumerate(sel, 1):
             out.append(f"| {i} | {r['config']} | {r['server']} | {r['interface']} | {r['loop']} | "
                        f"{fmt(r['target_rps'], 0)} | {fmt(r['achieved_rps'], 0)} | {fmt(r['success_rps'], 0)} | "
                        f"{r['error_rate'] * 100:.2f} | {r['dropped_iterations']:,} | {fmt(r['p50'])} | "
-                       f"{fmt(r['p90'])} | {fmt(r['p99'])} | {fmt(r['max'])} | {fmt(r['avg_cpu'], 0)} | "
+                       f"{fmt(r['p90'])} | {fmt(r['p99'])} | {fmt(r['max'])} | {fmt(r['avg_cpu'], 0)} | {fmt(r['k6_avg_cpu'], 0)} | "
                        f"{fmt(r['max_rss_mb'], 0)} |")
         out.append("")
     if failures:

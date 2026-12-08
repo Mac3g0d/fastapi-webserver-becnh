@@ -288,13 +288,20 @@ def run_k6(script: str, env_extra: dict, summary_path: Path | None, server_pid: 
     cmd = ["taskset", "-c", K6_CPUS, str(K6), "run", "--quiet", "--no-color", str(ROOT / "k6" / script)]
     sampler = Sampler(server_pid)
     sampler.start()
+    kp = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    ksampler = Sampler(kp.pid)  # k6 CPU (to detect load-generator saturation; k6 pinned to 2 cores)
+    ksampler.start()
     try:
-        p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True,
-                           timeout=duration_s + 120)
-        rc, out = p.returncode, (p.stdout + p.stderr)
-    except subprocess.TimeoutExpired as e:
-        rc, out = -1, f"k6 timeout: {e}"
+        out, _ = kp.communicate(timeout=duration_s + 120)
+        rc = kp.returncode
+    except subprocess.TimeoutExpired:
+        kp.kill()
+        out, _ = kp.communicate()
+        rc, out = -1, f"k6 timeout\n{out}"
     res = sampler.stop()
+    kres = ksampler.stop()
+    res["k6_avg_cpu_percent"] = kres["avg_cpu_percent"]
+    res["k6_max_cpu_percent"] = kres["max_cpu_percent"]
     return rc, res, out
 
 
@@ -324,16 +331,30 @@ def bench_config(cfg: dict, args, outroot: Path, sysinfo: dict, vers: dict) -> N
     proc = None
     dur_s = duration_seconds(args.duration)
     try:
-        proc = start_server(cfg, out / "server.log")
-        ok, err = wait_ready(proc, 20)
-        if not ok:
-            raise RuntimeError(err)
-        log("server ready; warmup")
-        run_k6("sequential.js", {"ENDPOINT": "/ok", "RATE": 1000, "DURATION": "5s"}, None, proc.pid, 5)
-        cooldown(2)
+        logmode = {"n": 0}
+
+        def boot() -> subprocess.Popen:
+            """(Re)start the server with a clean state (no leftover backlog of dead connections) + warmup."""
+            logmode["n"] += 1
+            pr = start_server(cfg, out / ("server.log" if logmode["n"] == 1 else f"server.{logmode['n']}.log"))
+            ok, err = wait_ready(pr, 20)
+            if not ok:
+                stop_server(pr)
+                raise RuntimeError(err)
+            run_k6("sequential.js", {"ENDPOINT": "/ok", "RATE": 1000, "DURATION": "5s"}, None, pr.pid, 5)
+            cooldown(2)
+            return pr
+
+        proc = boot()
+        log("server ready; warmed up")
+        first_phase = True
         if "sequential" in args.scenarios:
             for slug, path in ENDPOINTS.items():
                 phase = f"sequential_{slug}"
+                if not first_phase:  # overloaded servers keep a backlog of dead conns -> restart per phase
+                    stop_server(proc)
+                    proc = boot()
+                first_phase = False
                 log(f"{name}: {phase} @ {args.rate} rps for {args.duration}")
                 sp = out / f"{phase}.json"
                 rc, res, k6out = run_k6("sequential.js",
@@ -349,6 +370,9 @@ def bench_config(cfg: dict, args, outroot: Path, sysinfo: dict, vers: dict) -> N
                     log(f"  k6 exit {rc}: {k6out[-300:]}")
                 cooldown(args.cooldown)
         if "mixed" in args.scenarios:
+            if not first_phase:
+                stop_server(proc)
+                proc = boot()
             log(f"{name}: mixed @ {args.rate_each} rps each for {args.duration}")
             sp = out / "mixed.json"
             rc, res, k6out = run_k6("mixed.js", {"RATE_EACH": args.rate_each, "DURATION": args.duration},
